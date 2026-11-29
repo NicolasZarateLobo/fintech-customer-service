@@ -42,6 +42,9 @@ public class Customer {
     @Column(nullable = false, length = 20)
     private CustomerStatus status;
 
+    @Column(nullable = false)
+    private boolean deleted = false;
+
     public Customer() {
     }
 
@@ -118,5 +121,13 @@ public class Customer {
 
     public void setStatus(CustomerStatus status) {
         this.status = status;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
     }
 }

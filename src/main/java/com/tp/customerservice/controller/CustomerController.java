@@ -72,8 +72,8 @@ public class CustomerController {
         return service.update(id, dto);
     }
 
-    @Operation(summary = "Elimina un cliente")
-    @ApiResponse(responseCode = "204", description = "Cliente eliminado")
+    @Operation(summary = "Elimina un cliente (borrado logico)")
+    @ApiResponse(responseCode = "204", description = "Cliente marcado como eliminado")
     @ApiResponse(responseCode = "404", description = "No existe un cliente con ese id")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {

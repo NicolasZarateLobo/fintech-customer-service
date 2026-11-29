@@ -27,7 +27,7 @@ public class CustomerService {
     }
 
     public List<CustomerResponseDTO> findAll() {
-        return repository.findAll().stream()
+        return repository.findByDeletedFalse().stream()
                 .map(mapper::toResponse)
                 .collect(Collectors.toList());
     }
@@ -63,7 +63,8 @@ public class CustomerService {
 
     public void delete(Long id) {
         Customer existing = getOrThrow(id);
-        repository.delete(existing);
+        existing.setDeleted(true);
+        repository.save(existing);
     }
 
     private void validar(CustomerRequestDTO dto) {
@@ -94,7 +95,7 @@ public class CustomerService {
     }
 
     private Customer getOrThrow(Long id) {
-        return repository.findById(id)
+        return repository.findByIdAndDeletedFalse(id)
                 .orElseThrow(() -> new CustomerNotFoundException(id));
     }
 }
