@@ -3,6 +3,8 @@ package com.tp.customerservice.dto;
 import com.tp.customerservice.entity.CustomerSegment;
 import com.tp.customerservice.entity.CustomerStatus;
 
+import java.math.BigDecimal;
+
 public class CustomerResponseDTO {
 
     private Long id;
@@ -11,19 +13,22 @@ public class CustomerResponseDTO {
     private String email;
     private CustomerSegment segment;
     private Integer creditScore;
+    private BigDecimal balance;
     private CustomerStatus status;
 
     public CustomerResponseDTO() {
     }
 
     public CustomerResponseDTO(Long id, String fullName, String document, String email,
-                               CustomerSegment segment, Integer creditScore, CustomerStatus status) {
+                               CustomerSegment segment, Integer creditScore, BigDecimal balance,
+                               CustomerStatus status) {
         this.id = id;
         this.fullName = fullName;
         this.document = document;
         this.email = email;
         this.segment = segment;
         this.creditScore = creditScore;
+        this.balance = balance;
         this.status = status;
     }
 
@@ -73,6 +78,14 @@ public class CustomerResponseDTO {
 
     public void setCreditScore(Integer creditScore) {
         this.creditScore = creditScore;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
     }
 
     public CustomerStatus getStatus() {

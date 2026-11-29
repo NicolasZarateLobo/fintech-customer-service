@@ -7,6 +7,7 @@ import com.tp.customerservice.repository.CustomerRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Component
@@ -25,11 +26,11 @@ public class DataSeeder implements CommandLineRunner {
         }
         repository.saveAll(List.of(
                 new Customer("Ana Gomez", "30111222", "ana.gomez@mail.com",
-                        CustomerSegment.RETAIL, 720, CustomerStatus.ACTIVE),
+                        CustomerSegment.RETAIL, 720, new BigDecimal("12500.50"), CustomerStatus.ACTIVE),
                 new Customer("Bruno Diaz", "28444555", "bruno.diaz@mail.com",
-                        CustomerSegment.PREMIUM, 810, CustomerStatus.ACTIVE),
+                        CustomerSegment.PREMIUM, 810, new BigDecimal("48200.75"), CustomerStatus.ACTIVE),
                 new Customer("Carla Ruiz", "33999888", "carla.ruiz@mail.com",
-                        CustomerSegment.BUSINESS, 650, CustomerStatus.ACTIVE)
+                        CustomerSegment.BUSINESS, 650, new BigDecimal("7350.25"), CustomerStatus.ACTIVE)
         ));
     }
 }

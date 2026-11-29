@@ -9,6 +9,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "customers")
 public class Customer {
@@ -33,6 +35,9 @@ public class Customer {
     @Column(name = "credit_score", nullable = false)
     private Integer creditScore;
 
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal balance;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private CustomerStatus status;
@@ -40,13 +45,14 @@ public class Customer {
     public Customer() {
     }
 
-    public Customer(String fullName, String document, String email,
-                    CustomerSegment segment, Integer creditScore, CustomerStatus status) {
+    public Customer(String fullName, String document, String email, CustomerSegment segment,
+                    Integer creditScore, BigDecimal balance, CustomerStatus status) {
         this.fullName = fullName;
         this.document = document;
         this.email = email;
         this.segment = segment;
         this.creditScore = creditScore;
+        this.balance = balance;
         this.status = status;
     }
 
@@ -96,6 +102,14 @@ public class Customer {
 
     public void setCreditScore(Integer creditScore) {
         this.creditScore = creditScore;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
     }
 
     public CustomerStatus getStatus() {

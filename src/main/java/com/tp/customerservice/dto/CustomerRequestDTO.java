@@ -3,6 +3,8 @@ package com.tp.customerservice.dto;
 import com.tp.customerservice.entity.CustomerSegment;
 import com.tp.customerservice.entity.CustomerStatus;
 
+import java.math.BigDecimal;
+
 public class CustomerRequestDTO {
 
     private String fullName;
@@ -10,6 +12,7 @@ public class CustomerRequestDTO {
     private String email;
     private CustomerSegment segment;
     private Integer creditScore;
+    private BigDecimal balance;
     private CustomerStatus status;
 
     public CustomerRequestDTO() {
@@ -53,6 +56,14 @@ public class CustomerRequestDTO {
 
     public void setCreditScore(Integer creditScore) {
         this.creditScore = creditScore;
+    }
+
+    public BigDecimal getBalance() {
+        return balance;
+    }
+
+    public void setBalance(BigDecimal balance) {
+        this.balance = balance;
     }
 
     public CustomerStatus getStatus() {
