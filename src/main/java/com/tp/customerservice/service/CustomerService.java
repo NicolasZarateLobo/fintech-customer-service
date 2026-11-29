@@ -85,6 +85,12 @@ public class CustomerService {
         if (dto.getCreditScore() == null || dto.getCreditScore() < 0 || dto.getCreditScore() > 1000) {
             throw new IllegalArgumentException("El credit score es obligatorio y debe estar entre 0 y 1000");
         }
+        if (dto.getBalance() == null) {
+            throw new IllegalArgumentException("El saldo es obligatorio");
+        }
+        if (dto.getBalance().signum() < 0) {
+            throw new IllegalArgumentException("El saldo no puede ser negativo");
+        }
     }
 
     private Customer getOrThrow(Long id) {

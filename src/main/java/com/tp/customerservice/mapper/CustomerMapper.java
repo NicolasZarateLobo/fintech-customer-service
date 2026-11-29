@@ -17,6 +17,7 @@ public class CustomerMapper {
                 customer.getEmail(),
                 customer.getSegment(),
                 customer.getCreditScore(),
+                customer.getBalance(),
                 customer.getStatus()
         );
     }
@@ -29,6 +30,7 @@ public class CustomerMapper {
                 dto.getEmail(),
                 dto.getSegment(),
                 dto.getCreditScore(),
+                dto.getBalance(),
                 status
         );
     }
@@ -39,6 +41,7 @@ public class CustomerMapper {
         target.setEmail(dto.getEmail());
         target.setSegment(dto.getSegment());
         target.setCreditScore(dto.getCreditScore());
+        target.setBalance(dto.getBalance());
         if (dto.getStatus() != null) {
             target.setStatus(dto.getStatus());
         }
